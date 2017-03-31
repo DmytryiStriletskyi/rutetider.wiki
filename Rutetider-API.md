@@ -1,1 +1,40 @@
-Rutetider-API
+# **Rutetider API**
+
+В зависимости от выбора технологий, языка программирования, сервера и прочих параметров, вам будет ноебходимо выбрать для себя — с каким интерфейсом вы будете работать, они отличаются в зависимости от направления. 
+Примеры кода вы уже видели [здесь](https://github.com/DmytryiStriletskyi/Rutetider/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%82%D1%8B-%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D1%8B).
+
+
+
+## **Python**
+
+Данный путь подойдет разработчикам, которые имеют возможность работать с Python-библиотекой напрямую, например,
+Telegram-Bot. Библиотека доступна по ссылке - [«Rutetider API wrapper»](https://pypi.python.org/pypi).
+
+```python
+from rutetider import Timetable
+
+timetable = Timetable(database_url)
+timetable.add_lesson('IT', '3', 'PD-31', '18.10', 'Программирование', 
+                     '451', '2', 'Шевченко Т.Г.')
+# params: faculty, course, group_name, lesson_date, lesson_title, 
+#         lesson_classroom, lesson_order, lesson_teacher
+```
+
+## **REST-API**
+
+Пример на Objective-C.
+```python
+obj-c
+```
+
+Пример на Python.
+```python
+
+r = requests.put('http://api.rutetiderframework.com/timetable/add_lesson', data=json.dumps({
+	'url': database_url, 'faculty': 'IT', 'course': '3', 'group_name': 'PD-31,
+        'lesson_date': '18.10', 'lesson_title': 'Программирование',
+        'lesson_classroom': '451', 'lesson_order': '2', 'lesson_teacher': 'Шевченко Т.Г.'}), 
+        headers={'content-type': 'application/json'})
+```
+
+Вы можете обратить внимание, что отличий в методах почти нет, за исключением подхода программирования, то есть название функции и аргументов через библиотеку соотвествует пути и параметрам в запросе.
