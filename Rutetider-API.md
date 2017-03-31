@@ -43,3 +43,12 @@ r = requests.put('http://api.rutetiderframework.com/timetable/add_lesson', data=
 
 1. Запрос к REST-API всегда требует параметр «database_url», работа через Python-библиотеку — только при инициализации объекта.
 2. Ответ на метод всегда в формате **JSON**.
+3. Обращаться к АПИ необходимо по заданому пути:
+```
+http://api.rutetiderframework.com
+```
+
+То есть, если вы хотите использовать метод «add_lesson», в документации сказано, что к которому надо прописывать «/timetable/add_lesson», у вас должно получиться следующее.
+```
+http://api.rutetiderframework.com/timetable/add_lesson
+```
