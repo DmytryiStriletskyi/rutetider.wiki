@@ -23,8 +23,39 @@ timetable.add_lesson('IT', '3', 'PD-31', '18.10', 'Программирован�
 ## **REST-API**
 
 Пример на Objective-C.
-```python
-obj-c
+```objective-c
+@IBAction func subscribeAction(_ sender: Any) {
+        let headers = ["content-type": "application/x-www-form-urlencoded"]
+        
+        let postData = NSMutableData(data: "url=\(databaseURL)".data(using: .utf8)!)
+        postData.append("&faculty=IT".data(using: .utf8)!)
+        postData.append("&course=3".data(using: .utf8)!)
+        postData.append("&group_name=PD-31".data(using: .utf8)!)
+        postData.append("&lesson_date=18.10".data(using: .utf8)!)
+        postData.append("&lesson_title=Программирование".data(using: .utf8)!)
+        postData.append("&lesson_classroom=451".data(using: .utf8)!)
+        postData.append("&lesson_order=2".data(using: .utf8)!)
+        postData.append("&lesson_teacher=Шевченко Т.Г.".data(using: .utf8)!)
+
+        let request = NSMutableURLRequest(url: NSURL(string: "\(apiURL)/timetable/add_lesson")! as URL,
+                                          cachePolicy: .useProtocolCachePolicy,
+                                          timeoutInterval: 10.0)
+        request.httpMethod = "PUT"
+        request.allHTTPHeaderFields = headers
+        request.httpBody = postData as Data
+        
+        let session = URLSession.shared
+        let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
+            if (error != nil) {
+                print(error)
+            } else {
+                let httpResponse = response as? HTTPURLResponse
+                print(httpResponse)
+            }
+        })
+        
+        dataTask.resume()
+    }
 ```
 
 Пример на Python.
