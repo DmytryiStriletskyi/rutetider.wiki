@@ -24,35 +24,28 @@ timetable.add_lesson('IT', '3', 'PD-31', '18.10', 'Программирован�
 
 Пример на Objective-C.
 ```objective-c
-@IBAction func subscribeAction(_ sender: Any) {
-        let headers = ["content-type": "application/x-www-form-urlencoded"]
-        
-        let postData = NSMutableData(data: "url=\(databaseURL)".data(using: .utf8)!)
-        postData.append("&faculty=IT".data(using: .utf8)!)
-        postData.append("&course=3".data(using: .utf8)!)
-        postData.append("&group_name=PD-31".data(using: .utf8)!)
-        postData.append("&lesson_date=18.10".data(using: .utf8)!)
-        postData.append("&lesson_title=Программирование".data(using: .utf8)!)
-        postData.append("&lesson_classroom=451".data(using: .utf8)!)
-        postData.append("&lesson_order=2".data(using: .utf8)!)
-        postData.append("&lesson_teacher=Шевченко Т.Г.".data(using: .utf8)!)
+func addLesson() {
 
+        let body = ["url": databaseURL, "faculty": "IT", "course": "3", "group_name": "PD-31",
+        "lesson_date": "18.10", "lesson_title": "Программирование", "lesson_classroom": "451", 
+        "lesson_order": "2", "lesson_teacher": "Шевченко Т.Г."]
+
+        var jsonBody: Data?
+        
+        do {
+            jsonBody = try JSONSerialization.data(withJSONObject: body)
+        } catch  {
+        }
+        
         let request = NSMutableURLRequest(url: NSURL(string: "\(apiURL)/timetable/add_lesson")! as URL,
                                           cachePolicy: .useProtocolCachePolicy,
                                           timeoutInterval: 10.0)
         request.httpMethod = "PUT"
         request.allHTTPHeaderFields = headers
-        request.httpBody = postData as Data
+        request.httpBody = jsonBody
         
         let session = URLSession.shared
-        let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
-            if (error != nil) {
-                print(error)
-            } else {
-                let httpResponse = response as? HTTPURLResponse
-                print(httpResponse)
-            }
-        })
+        let dataTask = session.dataTask(with: request as URLRequest, completionHandler: callback)
         
         dataTask.resume()
     }
