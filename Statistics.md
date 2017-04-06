@@ -39,7 +39,7 @@
  --------    | ----------------- | --------    | -----------------
  PUT | statistics/add_statistics | Statistics | add_statistics()
 
-**Parameters:** database_url, user_id, point
+**Parameters:** database_url, user_id, point, date
 
 ***
 
